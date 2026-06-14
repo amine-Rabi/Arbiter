@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * "The Docket" — an editorial legal-ledger aesthetic.
+ * Bone paper, ink black, a single oxblood accent. Ruled lines, letterpress
+ * status seals, serif typography. Deliberately NOT the generic dark-neon look.
+ */
+@theme {
+  --color-paper: #f4efe6;
+  --color-paper-raised: #faf6ee;
+  --color-ink: #1a1714;
+  --color-ink-soft: #5c544a;
+  --color-ink-faint: #8a8174;
+  --color-rule: #d9cfbb;
+  --color-rule-strong: #c4b79c;
+  --color-accent: #8c2f1f;
+}
+
+:root {
+  --paper: #f4efe6;
+  --paper-raised: #faf6ee;
+  --ink: #1a1714;
+  --ink-soft: #5c544a;
+  --ink-faint: #8a8174;
+  --rule: #d9cfbb;
+  --rule-strong: #c4b79c;
+  /* single accent — oxblood/ink-red, used sparingly */
+  --accent: #8c2f1f;
+  --accent-soft: #a8543f;
+
+  /* status seals */
+  --seal-open: #2f5d50;
+  --seal-pending: #9a6a16;
+  --seal-approved: #2f5d50;
+  --seal-rejected: #8c2f1f;
+
+  /* fixed z-index scale */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+}
+
+* {
+  border-color: var(--rule);
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper texture: faint ruled ledger lines + grain, drawn with gradients only. */
+.paper-grain {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      color-mix(in srgb, var(--rule) 55%, transparent) 31px,
+      color-mix(in srgb, var(--rule) 55%, transparent) 32px
+    ),
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--paper-raised) 90%, transparent),
+      transparent 60%
+    );
+  background-attachment: fixed, fixed;
+}
+
+/* Display headings — Fraunces, tight and inky. */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Letterpress status seal — rotated rubber-stamp look. */
+.seal {
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+/* Ledger label — small caps mono used for field labels. */
+.ledger-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Underline-grow link used for the deliverable URL. */
+.docket-link {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 160ms ease-out;
+}
+.docket-link:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Staggered entrance — compositor props only. */
+@keyframes docket-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: docket-rise 360ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .docket-link {
+    transition: none;
+  }
+}
